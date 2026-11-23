@@ -52,12 +52,14 @@ string, e.g. `studio/?/PosterSquare`.
 | `VideoLandscape` | 1920×1080, 12 s | video |
 | `BookCover` | 1015×1440 (front cover of the book) | still |
 | `BookBackCover` | 1015×1440 (back cover) | still |
+| `BookSpread` | follows its sizes in mm (1229×870 by default) | still |
 
 The page is laid out at a CSS size whose shortest side is 540px and then scaled
 up, so the charter's rem-based sizes keep the same proportions in every format.
 
-The book cover (`src/Cover.tsx`) has its own fields: subtitle, title, photo
-with its horizontal focus and darkening, the logo, and `partners`, a list of
+The book cover (`src/Cover.tsx`) has its own fields: the edition line and its
+weight (`editionWeight`, 100 to 900), subtitle, title, photo with its
+horizontal focus and darkening, the logo, and `partners`, a list of
 white-on-transparent logo files shown in a row at the bottom. Each one is
 cropped to its visible pixels, then they share one height, smaller when there
 are many.
@@ -65,8 +67,38 @@ are many.
 The back cover (`src/BackCover.tsx`) shares that page: title, key facts next
 to a photo (`photoFocus` sets which part of it stays in view vertically), the
 abstract (paragraphs separated by an empty line), the same partner logos,
-and `isbn`: drawn as an EAN-13 barcode at the bottom right (ISBN-13 or
-ISBN-10, hyphens allowed; an invalid check digit shows an error instead).
+`website` at the bottom left, and `isbn`: drawn as an EAN-13 barcode at the
+bottom right (ISBN-13 or ISBN-10, hyphens allowed; an invalid check digit
+shows an error instead).
+
+### Full cover for the printer
+
+`BookSpread` (`src/Spread.tsx`) puts the back cover, the spine and the front
+cover side by side over one photo. Its sizes are in mm:
+
+| Prop | Default | |
+|---|---|---|
+| `pageWidth` × `pageHeight` | 148 × 210 (A5) | trim size of one cover |
+| `spineWidth` | 9 | |
+| `bleed` | 3 | how far the photo goes beyond the trim |
+| `marks` | 7 | white margin around the bleed, with the crop marks (0 for none) |
+
+The output size follows them. The crop marks are drawn from the sheet's edge
+to the bleed, on the lines of the trim at the four corners and on the spine's
+two folds. The pages keep the layout of `BookCover` and `BookBackCover`
+(`front` and `back` take the same fields, without the photo); `spine` shows the
+front cover's logo, a title and a short `footer`, read from bottom to top
+(French books) or from top to bottom (`direction`).
+
+```sh
+npm run still -- BookSpread out/spread.pdf                 # PDF at the sheet's physical size
+npm run still -- BookSpread out/spread.png --scale=3.125   # PNG at 300 dpi
+```
+
+The composition is the sheet's size at 96 px per inch, the resolution at which
+Chrome prints a PDF: the PDF comes out at the right paper size, with the text
+as vectors. It does not keep the blur behind the back cover's cards
+(`backdrop-filter`), which the PNG does.
 
 ## Rendering
 

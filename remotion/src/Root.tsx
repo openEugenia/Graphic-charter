@@ -11,7 +11,8 @@ import { Cover } from "./Cover";
 import { LogoExport, LogoLoop, lockupSize, transparentVideo } from "./logo/LogoExport";
 import { logoExportSchema } from "./logo/schema";
 import { Poster } from "./Poster";
-import { backCoverSchema, coverSchema, posterSchema, type PosterProps } from "./schema";
+import { backCoverSchema, coverSchema, posterSchema, spreadSchema, type PosterProps } from "./schema";
+import { Spread, spreadSize } from "./Spread";
 
 const PosterVideo = (props: PosterProps) => <Poster {...props} animated />;
 
@@ -444,6 +445,7 @@ export function Root() {
           defaultProps={{
             brand: "#00bc72",
             edition: "2025·2026 edition",
+            editionWeight: 700,
             intro: "Conference cycles organized by residents of the Cité internationale universitaire de Paris",
             eyebrow: "Proceedings of",
             title: "The 1st conference cycles of Cytopia",
@@ -514,9 +516,102 @@ export function Root() {
             overlay: 0.6,
             blur: 0,
             partners: [],
+            websiteLabel: "Website",
+            website: "www.cytopia.fr",
             isbn: "979-10-990960-0-5",
             barcodeColor: "#ffffff",
             barcodeBackground: "rgba(255, 255, 255, 0)",
+          }}
+        />
+        {/* Back cover, spine and front cover on one sheet for the printer. Its size, in mm, follows the props. */}
+        <Still
+          id="BookSpread"
+          component={Spread}
+          width={1229}
+          height={870}
+          calculateMetadata={spreadSize}
+          schema={spreadSchema}
+          defaultProps={{
+            brand: "#00bc72",
+            pageWidth: 148,
+            pageHeight: 210,
+            spineWidth: 9,
+            bleed: 3,
+            marks: 7,
+            image: "img/mi.jpg",
+            imageFocus: 52,
+            overlay: 0.6,
+            blur: 0,
+            front: {
+              edition: "2025·2026 edition",
+              editionWeight: 200,
+              intro: "Conference cycles organized by residents of the Cité internationale universitaire de Paris",
+              eyebrow: "Proceedings of",
+              title: "The 1st conference cycles of Cytopia",
+              logo: {
+                variant: "full" as const,
+                initials: "Cy",
+                exponent: "",
+                label: "CYTOPIA",
+                size: 204,
+                vector: true,
+                vignette: true,
+                tint: true,
+                background: true,
+                frame: true,
+                ink: "#ffffff",
+                labelWeight: 500,
+              },
+              partners: [{
+                src: "img/fir.png",
+                radius: 0,
+                filter: "none" as const,
+              }, {
+                src: "img/diplo.jpg",
+                radius: 0,
+                filter: "remove-light" as const,
+              }, {
+                src: "img/gt2.png",
+                radius: 0,
+                filter: "remove-dark" as const,
+              }, {
+                src: "img/oe8.png",
+                radius: 0,
+                filter: "grayscale" as const,
+              }],
+            },
+            spine: {
+              logo: true,
+              title: "The 1st conference cycles of Cytopia",
+              footer: "2025·2026",
+              direction: "bottom-to-top" as const,
+            },
+            back: {
+              title: "1st conference cycles of Cytopia",
+              infos: [{
+                icon: "none" as const,
+                label: "Year",
+                value: "2025-2026",
+              }, {
+                icon: "none" as const,
+                label: "Place",
+                value: "Cité internationale universitaire de Paris",
+              }, {
+                icon: "none" as const,
+                label: "Cycles",
+                value: "Biology, Diplomacy and Technology",
+              }],
+              photo: "https://www.cytopia.fr/cycles/2026/tech/conferences/tech_2/pictures/WhatsApp%20Image%202026-06-11%20at%2002.03.20.jpeg",
+              photoFocus: 52,
+              abstractLabel: "Abstract",
+              abstract: "Cytopia is a program of thematic cycles of conferences organized at the Cité internationale universitaire de Paris. Each cycle gathers several conferences around a shared theme and creates an interdisciplinary space for reflection, debate, and knowledge production.\n\nThe project is not only a hosting platform for innovative conferences: it is also an experiment in new conference program formats. Discussions, articles, conferences, the final book, and the website are designed as media enhanced by the use of artificial intelligence, making it possible to navigate and query the content in a more interactive way.\n\nThe format sits at the intersection of an open and experimental campus dynamic and the standards of national and international academic conferences. This intermediate position makes it possible to introduce original tools and presentation formats that depart from more conventional conference models.",
+              partners: [],
+              websiteLabel: "Website",
+              website: "www.cytopia.fr",
+              isbn: "979-10-990960-0-5",
+              barcodeColor: "#ffffff",
+              barcodeBackground: "rgba(255, 255, 255, 0)",
+            },
           }}
         />
       </Folder>

@@ -83,6 +83,8 @@ export type Partner = z.infer<typeof partnerSchema>;
 export const coverSchema = z.object({
   brand: zColor(),
   edition: z.string(),
+  // Thickness of the edition line: 100 is the thinnest, 900 the heaviest.
+  editionWeight: z.number().min(100).max(900).step(100),
   intro: zTextarea(),
   eyebrow: z.string(),
   title: zTextarea(),
@@ -123,6 +125,9 @@ export const backCoverSchema = z.object({
   // Blur of the background photo, in px, so it stays behind the text.
   blur: z.number().min(0).max(20).step(1),
   partners: z.array(partnerSchema).max(6),
+  // Shown at the bottom left, as typed (e.g. "www.cytopia.fr"). Empty to leave it out.
+  websiteLabel: z.string(),
+  website: z.string(),
   // ISBN-13 (or ISBN-10), hyphens allowed: drawn as an EAN-13 barcode at the
   // bottom right. Empty to leave it out.
   isbn: z.string(),
@@ -133,5 +138,46 @@ export const backCoverSchema = z.object({
 });
 
 export type BackCoverProps = z.infer<typeof backCoverSchema>;
+
+// A cover's contents without its background, which the spread shares.
+export type FrontProps = Omit<CoverProps, "image" | "imageFocus" | "overlay">;
+export type BackProps = Omit<BackCoverProps, "image" | "imageFocus" | "overlay" | "blur">;
+
+// Spine of the spread: the front cover's logo at the top, the title along it,
+// a short text at the bottom.
+export const spineSchema = z.object({
+  logo: z.boolean(),
+  title: z.string(),
+  // e.g. the year; empty to leave it out.
+  footer: z.string(),
+  // Bottom to top in France, top to bottom in English-speaking countries.
+  direction: z.enum(["bottom-to-top", "top-to-bottom"]),
+});
+
+export type SpineProps = z.infer<typeof spineSchema>;
+
+// Full cover for the printer: back cover, spine and front cover on one
+// background, with the bleed and crop marks around them. Sizes in mm.
+export const spreadSchema = z.object({
+  brand: zColor(),
+  // Trim size of one cover (A5: 148 × 210).
+  pageWidth: z.number().min(50).max(500).step(0.5),
+  pageHeight: z.number().min(50).max(500).step(0.5),
+  spineWidth: z.number().min(0).max(100).step(0.1),
+  // The background goes this far beyond the trim, so that the cut leaves no white edge.
+  bleed: z.number().min(0).max(20).step(0.5),
+  // White space around the bleed for the crop marks (0: no marks).
+  marks: z.number().min(0).max(30).step(0.5),
+  // One photo behind the three parts; imageFocus as on the covers.
+  image: z.string(),
+  imageFocus: z.number().min(0).max(100).step(1),
+  overlay: z.number().min(0).max(1).step(0.05),
+  blur: z.number().min(0).max(20).step(1),
+  front: coverSchema.omit({ brand: true, image: true, imageFocus: true, overlay: true }),
+  spine: spineSchema,
+  back: backCoverSchema.omit({ brand: true, image: true, imageFocus: true, overlay: true, blur: true }),
+});
+
+export type SpreadProps = z.infer<typeof spreadSchema>;
 
 export const sampleVector: number[] = sample.vector;

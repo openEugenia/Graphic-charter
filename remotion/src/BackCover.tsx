@@ -1,15 +1,25 @@
 // Back cover of the book, on the same page as the front (CoverPage): title over
-// a rule, key facts next to a photo, the abstract, then the partner logos.
+// a rule, key facts next to a photo, the abstract, then the partner logos
+// between the website and the barcode.
 
 import { Img } from "remotion";
 import { Barcode } from "./Barcode";
-import { CORNER_WIDTH, CoverPage, resolve } from "./Cover";
+import { CORNER_WIDTH, CoverFooter, CoverPage, resolve } from "./Cover";
 import { Icon } from "./icons";
-import type { BackCoverProps } from "./schema";
+import type { BackCoverProps, BackProps } from "./schema";
 
 export function BackCover(p: BackCoverProps) {
   return (
-    <CoverPage {...p} corner={p.isbn.trim() && <Barcode isbn={p.isbn} width={CORNER_WIDTH} color={p.barcodeColor} background={p.barcodeBackground} />}>
+    <CoverPage {...p}>
+      <BackPage {...p} />
+    </CoverPage>
+  );
+}
+
+/** Contents of the back cover, positioned in its page (alone or on the spread). */
+export function BackPage(p: BackProps) {
+  return (
+    <>
       <h1 className="back-title">{p.title}</h1>
 
       <div className="back-row">
@@ -28,6 +38,18 @@ export function BackCover(p: BackCoverProps) {
         <span className="back-label">{p.abstractLabel}</span>
         {p.abstract.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
       </div>
-    </CoverPage>
+
+      <CoverFooter
+        brand={p.brand}
+        partners={p.partners}
+        left={p.website.trim() && (
+          <div className="back-fact back-website">
+            <span className="back-label">{p.websiteLabel}</span>
+            <span className="back-value">{p.website}</span>
+          </div>
+        )}
+        right={p.isbn.trim() && <Barcode isbn={p.isbn} width={CORNER_WIDTH} color={p.barcodeColor} background={p.barcodeBackground} />}
+      />
+    </>
   );
 }

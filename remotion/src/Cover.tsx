@@ -1,6 +1,7 @@
 // Front cover of the book: the charter's logo with a subtitle at the top, the
 // title between two rules in the middle, partner logos in a row at the bottom,
-// over a darkened photo. CoverPage holds what the back cover shares.
+// over a darkened photo. CoverPage, Backdrop and CoverFooter hold what the back
+// cover and the spread share.
 //
 // Laid out at a width of 1015px (the reference cover) and scaled to the output
 // size, like the posters.
@@ -12,18 +13,27 @@ import "../../dist/openeugenia.css";
 import "./poster.css";
 import "./cover.css";
 import { Logo } from "./logo/Logo";
-import type { CoverProps, Partner } from "./schema";
+import type { CoverProps, FrontProps, Partner } from "./schema";
 
 loadFont("normal", { weights: ["300", "400", "700", "800"], subsets: ["latin"] });
 
-const BASE = 1015;
+export const BASE = 1015;
 
 export const resolve = (src: string) => (/^(https?:|data:)/.test(src) ? src : staticFile(src));
 
 export function Cover(p: CoverProps) {
   return (
     <CoverPage {...p}>
-      <p className="cover-edition">{p.edition}</p>
+      <FrontPage {...p} />
+    </CoverPage>
+  );
+}
+
+/** Contents of the front cover, positioned in its page (alone or on the spread). */
+export function FrontPage(p: FrontProps) {
+  return (
+    <>
+      <p className="cover-edition" style={{ fontWeight: p.editionWeight }}>{p.edition}</p>
       <div className="cover-head">
         <Logo options={p.logo} />
         <p className="cover-intro">{p.intro}</p>
@@ -33,20 +43,19 @@ export function Cover(p: CoverProps) {
         <p className="cover-eyebrow">{p.eyebrow}</p>
         <h1>{p.title}</h1>
       </div>
-    </CoverPage>
+
+      <CoverFooter brand={p.brand} partners={p.partners} />
+    </>
   );
 }
 
-/** Page shared by the front and back covers: darkened photo, partner logos at the bottom. */
-export function CoverPage({ brand, image, imageFocus, overlay, blur = 0, partners, corner, children }: {
+/** A cover on its own: the page at the output size, over the darkened photo. */
+export function CoverPage({ brand, image, imageFocus, overlay, blur, children }: {
   brand: string;
   image: string;
   imageFocus: number;
   overlay: number;
   blur?: number;
-  partners: Partner[];
-  // Bottom-right content (e.g. a barcode); the partner row narrows to stay clear of it.
-  corner?: ReactNode;
   children: ReactNode;
 }) {
   const { width, height } = useVideoConfig();
@@ -59,27 +68,57 @@ export function CoverPage({ brand, image, imageFocus, overlay, blur = 0, partner
         data-brand=""
         style={{
           ["--oe-brand" as string]: brand,
-          ["--cover-overlay" as string]: overlay,
           width: BASE,
           height: height / scale,
           // As a string: React would add "px" to a number.
           scale: String(scale),
         }}
       >
-        {image && (
-          <Img
-            className="cover-image"
-            src={resolve(image)}
-            // Blurred edges would let the background show through: zoom in a little.
-            style={{ objectPosition: `${imageFocus}% 50%`, filter: blur ? `blur(${blur}px)` : undefined, scale: blur ? "1.04" : undefined }}
-          />
-        )}
-        <div className="cover-overlay" />
+        <Backdrop image={image} imageFocus={imageFocus} overlay={overlay} blur={blur} />
         {children}
-        {partners.length > 0 && <Partners partners={partners} brand={brand} width={corner ? BASE - 2 * CORNER_SPACE : ROW_WIDTH} />}
-        {corner && <div className="cover-corner" style={{ width: CORNER_WIDTH }}>{corner}</div>}
       </section>
     </AbsoluteFill>
+  );
+}
+
+/** Photo behind the covers, darkened so the text stays readable. Fills its parent. */
+export function Backdrop({ image, imageFocus, overlay, blur = 0 }: {
+  image: string;
+  imageFocus: number;
+  overlay: number;
+  blur?: number;
+}) {
+  return (
+    <>
+      {image && (
+        <Img
+          className="cover-image"
+          src={resolve(image)}
+          // Blurred edges would let the background show through: zoom in a little.
+          style={{ objectPosition: `${imageFocus}% 50%`, filter: blur ? `blur(${blur}px)` : undefined, scale: blur ? "1.04" : undefined }}
+        />
+      )}
+      <div className="cover-overlay" style={{ ["--cover-overlay" as string]: overlay }} />
+    </>
+  );
+}
+
+/**
+ * Bottom of a cover: partner logos in a row, and optional content in the
+ * bottom corners (e.g. a barcode), which the row narrows to stay clear of.
+ */
+export function CoverFooter({ brand, partners, left, right }: {
+  brand: string;
+  partners: Partner[];
+  left?: ReactNode;
+  right?: ReactNode;
+}) {
+  return (
+    <>
+      {partners.length > 0 && <Partners partners={partners} brand={brand} width={left || right ? BASE - 2 * CORNER_SPACE : ROW_WIDTH} />}
+      {left && <div className="cover-corner cover-corner--left" style={{ width: CORNER_WIDTH }}>{left}</div>}
+      {right && <div className="cover-corner" style={{ width: CORNER_WIDTH }}>{right}</div>}
+    </>
   );
 }
 
@@ -87,7 +126,7 @@ export function CoverPage({ brand, image, imageFocus, overlay, blur = 0, partner
 // have wide transparent margins), then they share one height, reduced when the
 // row would be wider than ROW_WIDTH.
 const ROW_WIDTH = 760;
-// Bottom-right slot: its width, and the space it takes from each side of the
+// Corner slots: their width, and the space they take from each side of the
 // row (margin, slot, gap) so the row stays centred.
 export const CORNER_WIDTH = 190;
 const CORNER_SPACE = 45 + CORNER_WIDTH + 30;
