@@ -591,7 +591,7 @@ export function Root() {
               infos: [{
                 icon: "none" as const,
                 label: "Year",
-                value: "2025-2026",
+                value: "2025 - 2026",
               }, {
                 icon: "none" as const,
                 label: "Place",
