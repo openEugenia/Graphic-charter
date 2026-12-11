@@ -5,8 +5,9 @@ name: Release
 #
 # Authentication, one of:
 #   - an npm "Trusted Publisher" for this repository and this workflow, configured on
-#     npmjs.com in the package settings (recommended: no secret to manage);
-#   - an npm automation token stored in the NPM_TOKEN repository secret.
+#     npmjs.com in the package settings (recommended: no secret to manage). npm then
+#     authenticates with GitHub's OIDC token, before any NPM_TOKEN;
+#   - an npm granular access token stored in the NPM_TOKEN repository secret.
 
 on:
   release:
@@ -24,9 +25,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Node 24 ships npm 11: trusted publishing (OIDC) needs npm 11.5.1 or later.
+          node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
+      - run: npm --version
       - run: npm ci
       - name: Read the package version
         id: pkg
