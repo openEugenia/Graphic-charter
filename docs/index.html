@@ -55,12 +55,12 @@
   <div class="oe-container">
     <main class="oe-stack" style="padding-top: var(--oe-space-7)">
       <h2 id="start">Getting started</h2>
-      <p>The charter is a CSS file, a Sass API and a logo component. Each project of the ecosystem only chooses its brand colour.</p>
+      <p>The charter is a CSS file, a Sass API, a logo component and a Quarto extension. Each project of the ecosystem only chooses its brand colour.</p>
       <div class="oe-grid">
         <div class="oe-stack" style="gap: var(--oe-space-2)">
           <span class="oe-eyebrow">1 · Any page</span>
-          <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@openeugenia/graphic-charter@0.3/dist/openeugenia.min.css"&gt;
-&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@openeugenia/graphic-charter@0.3/logo/oe-logo.js"&gt;&lt;/script&gt;
+          <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@openeugenia/graphic-charter@0.4/dist/openeugenia.min.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@openeugenia/graphic-charter@0.4/logo/oe-logo.js"&gt;&lt;/script&gt;
 
 &lt;oe-logo animated&gt;&lt;/oe-logo&gt;</code></pre>
         </div>
@@ -78,8 +78,16 @@ import "@openeugenia/graphic-charter/logo";</code></pre>
 /* or a preset */
 &lt;html data-brand="violet"&gt;</code></pre>
         </div>
+        <div class="oe-stack" style="gap: var(--oe-space-2)">
+          <span class="oe-eyebrow">4 · Quarto</span>
+          <pre><code>quarto add openEugenia/Graphic-charter
+
+# _quarto.yml
+format:
+  openeugenia-html: default</code></pre>
+        </div>
       </div>
-      <p>Full reference (tokens, Sass API, logo options, components): <a href="https://github.com/hwattez/Graphic-charter#readme">README on GitHub</a>.</p>
+      <p>Full reference (tokens, Sass API, logo options, components): <a href="https://github.com/openEugenia/Graphic-charter#readme">README on GitHub</a>.</p>
 
       <h2 id="logo">Logo</h2>
       <p>The frame automatically takes the page's <code>--oe-brand</code> colour. Change the brand at the top right to see it.</p>
@@ -191,7 +199,7 @@ import "@openeugenia/graphic-charter/logo";</code></pre>
 
   <div class="oe-container site-footer">
     <hr>
-    <p class="oe-text-muted">openEugenia — graphic charter v0.3.0 · <a href="https://github.com/hwattez/Graphic-charter">GitHub</a></p>
+    <p class="oe-text-muted">openEugenia — graphic charter v0.4.0 · <a href="https://github.com/openEugenia/Graphic-charter">GitHub</a></p>
   </div>
 </body>
 </html>

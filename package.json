@@ -1,12 +1,24 @@
 {
   "name": "@openeugenia/graphic-charter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Common graphic charter of the openEugenia ecosystem: design tokens, CSS custom properties and base components.",
   "license": "MIT",
+  "homepage": "https://openeugenia.github.io/Graphic-charter/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hwattez/Graphic-charter.git"
+    "url": "git+https://github.com/openEugenia/Graphic-charter.git"
   },
+  "bugs": {
+    "url": "https://github.com/openEugenia/Graphic-charter/issues"
+  },
+  "keywords": [
+    "openeugenia",
+    "design-system",
+    "design-tokens",
+    "scss",
+    "css",
+    "quarto"
+  ],
   "style": "dist/openeugenia.css",
   "sass": "scss/_index.scss",
   "exports": {
@@ -18,6 +30,10 @@
     "./css": "./dist/openeugenia.css",
     "./css/min": "./dist/openeugenia.min.css",
     "./css/tokens": "./dist/openeugenia-tokens.css",
+    "./css/components": "./dist/openeugenia-components.css",
+    "./css/components/min": "./dist/openeugenia-components.min.css",
+    "./fonts": "./dist/fonts/inter/inter.css",
+    "./fonts/*": "./dist/fonts/inter/*",
     "./scss": "./scss/_index.scss",
     "./scss/*": "./scss/*",
     "./package.json": "./package.json",
@@ -30,18 +46,24 @@
     "scss",
     "logo"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "npm run build:css && npm run build:min && npm run build:logos",
-    "build:css": "sass --no-source-map scss/openeugenia.scss dist/openeugenia.css && sass --no-source-map scss/openeugenia-tokens.scss dist/openeugenia-tokens.css",
-    "build:min": "sass --no-source-map --style=compressed scss/openeugenia.scss dist/openeugenia.min.css",
+    "build": "npm run build:css && npm run build:min && npm run build:fonts && npm run build:logos && npm run build:quarto",
+    "build:css": "sass --no-source-map scss/openeugenia.scss dist/openeugenia.css && sass --no-source-map scss/openeugenia-tokens.scss dist/openeugenia-tokens.css && sass --no-source-map scss/openeugenia-components.scss dist/openeugenia-components.css",
+    "build:min": "sass --no-source-map --style=compressed scss/openeugenia.scss dist/openeugenia.min.css && sass --no-source-map --style=compressed scss/openeugenia-components.scss dist/openeugenia-components.min.css",
+    "build:fonts": "node scripts/build-fonts.mjs",
+    "build:logos": "node scripts/build-logos.mjs",
+    "build:quarto": "node scripts/build-quarto.mjs",
     "watch": "sass --watch scss/openeugenia.scss dist/openeugenia.css",
     "prepublishOnly": "npm run build",
-    "build:logos": "node scripts/build-logos.mjs",
     "prepare": "npm run build",
     "build:site": "npm run build && node scripts/build-site.mjs",
     "build:studio": "npm --prefix remotion run site"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
     "sass": "^1.80.0"
   },
   "type": "module"

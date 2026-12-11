@@ -1,6 +1,6 @@
 // Typography tokens.
-// Fonts: Inter is the closest match to the logo lettering. The charter does not load any
-// web font itself: each project loads Inter, system fallbacks apply otherwise.
+// Fonts: Inter is the closest match to the logo lettering. The charter ships it, self-hosted,
+// in dist/fonts/inter/ (see the README); system fallbacks apply when it is not loaded.
 
 $font-family-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-family-heading: $font-family-sans;

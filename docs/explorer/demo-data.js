@@ -39,7 +39,7 @@ This page has no sub-page: it is a leaf of the hierarchy. Go back with the butto
 
 ## Resources
 
-- [Graphic charter](https://hwattez.github.io/Graphic-charter/): Design tokens, components and logo
+- [Graphic charter](https://openeugenia.github.io/Graphic-charter/): Design tokens, components and logo
 `,
 
   "/projects/cytopia.llms.md": `# Cytopia
@@ -78,7 +78,7 @@ Send a title, a short abstract and a few words about yourself.
 > Tools shared by the ecosystem (sample content).
 
 - [LLMs.txt Explorer](explorer.llms.md): Browse llms.txt hierarchies
-- [Graphic charter](https://github.com/hwattez/Graphic-charter): Source code of the charter (GitHub refuses to be framed: see the warning)
+- [Graphic charter](https://github.com/openEugenia/Graphic-charter): Source code of the charter (GitHub refuses to be framed: see the warning)
 `,
 
   "/tools/explorer.llms.md": `# LLMs.txt Explorer

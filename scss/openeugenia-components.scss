@@ -1,0 +1,10 @@
+// Tokens + components + utilities, without the base reset and typography.
+// Compiled to dist/openeugenia-components.css.
+//
+// For projects that already bring their own base styles (Bootstrap, Quarto,
+// Tailwind…): the charter adds its --oe-* custom properties and oe-* classes
+// without touching body, headings or margins.
+
+@use "custom-properties";
+@use "components";
+@use "utilities";

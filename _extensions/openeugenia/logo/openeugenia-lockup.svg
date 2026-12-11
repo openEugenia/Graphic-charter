@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2636 770" role="img" aria-label="OPEN-EUGENIA">
+  
+  <defs>
+    <linearGradient id="oe-logo-9-frame" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2636" y2="770">
+      <stop offset="0" style="stop-color: #719af2"/>
+      <stop offset="0.5" stop-color="#05080b"/>
+      <stop offset="1" style="stop-color: #719af2"/>
+    </linearGradient>
+    <mask id="oe-logo-9-frame-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2636" height="770">
+      <rect x="9" y="9" width="2618" height="752" rx="33" fill="none" stroke="#fff" stroke-width="18"/>
+    </mask>
+    <clipPath id="oe-logo-9-o"><rect x="0" y="0" width="624" height="1208"/></clipPath>
+    
+  </defs>
+  <rect x="9" y="9" width="2618" height="752" rx="33" fill="#11161d"/>
+  
+  <g fill="#fff" transform="translate(-116 -114)">
+  <path clip-path="url(#oe-logo-9-o)" fill-rule="evenodd"
+        d="M266 499a198 235 0 1 0 396 0a198 235 0 1 0 -396 0Z
+           M376 499a114 145 0 1 0 228 0a114 145 0 1 0 -228 0Z"/>
+  <path d="M616 271H908V359H710V456H896V537H710V638H908V726H616Z"/></g>
+  
+  <text x="902" y="350" fill="#fff"
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="275" font-weight="500"
+        textLength="891" lengthAdjust="spacing">OPEN</text><text x="902" y="620" fill="#fff"
+        font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="275" font-weight="500"
+        textLength="1584" lengthAdjust="spacing">EUGENIA</text>
+  <g mask="url(#oe-logo-9-frame-mask)">
+    <rect class="oe-logo-glow" x="-400" y="-400" width="3436" height="3436" fill="url(#oe-logo-9-frame)"/>
+  </g>
+</svg>

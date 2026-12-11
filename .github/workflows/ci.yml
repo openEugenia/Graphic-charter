@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # `npm ci` runs the `prepare` script, which builds dist/ and regenerates _extensions/.
+      - run: npm ci
+      - name: The Quarto extension is up to date
+        run: |
+          if ! git diff --exit-code -- _extensions; then
+            echo "::error::_extensions/ is out of date: run 'npm run build' and commit the result."
+            exit 1
+          fi
+      - name: The npm package contains the built files
+        run: npm pack --dry-run
