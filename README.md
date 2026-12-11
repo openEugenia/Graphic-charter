@@ -89,10 +89,13 @@ format:
     toc: true
 
 website:
-  favicon: _extensions/openeugenia/logo/openeugenia-mark.svg
+  favicon: _extensions/openEugenia/openeugenia/logo/openeugenia-mark.svg
   navbar:
-    logo: _extensions/openeugenia/logo/openeugenia-mark.svg
+    logo: _extensions/openEugenia/openeugenia/logo/openeugenia-mark.svg
 ```
+
+`quarto add` installs the extension in `_extensions/openEugenia/openeugenia/`: commit that folder with
+your project, so that every build uses the same version of the charter.
 
 The format brings the light and dark themes (following the visitor's system preference, with a toggle),
 the navy navigation bar and title banners, Inter, the `oe-*` components and the `<oe-logo>` component.
@@ -104,8 +107,8 @@ To use another brand colour, add a theme layer after the extension's:
 format:
   openeugenia-html:
     theme:
-      light: [default, _extensions/openeugenia/theme.scss, brand.scss]
-      dark: [default, _extensions/openeugenia/theme.scss, _extensions/openeugenia/theme-dark.scss, brand.scss]
+      light: [default, _extensions/openEugenia/openeugenia/theme.scss, brand.scss]
+      dark: [default, _extensions/openEugenia/openeugenia/theme.scss, _extensions/openEugenia/openeugenia/theme-dark.scss, brand.scss]
 ```
 
 ```scss
